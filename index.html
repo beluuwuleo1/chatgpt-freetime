@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A personal command center for projects, GitHub activity, tasks and notes.">
+  <title>Freetime — Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Freetime home"><span class="brand-mark">✳</span><span>free<span class="brand-light">time</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="projects"><span>▦</span> Projects</button>
+        <button class="nav-item" data-view="github"><span>⌘</span> GitHub activity</button>
+        <button class="nav-item" data-view="tasks"><span>☑</span> Tasks <span class="nav-count" id="task-count">0</span></button>
+        <button class="nav-item" data-view="notes"><span>▤</span> Notes</button>
+        <button class="nav-item" data-view="ai"><span>✧</span> AI playground</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-dot"></span><span id="connection-label">Checking connection…</span></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="profile-mini"><div class="avatar">N</div><div><strong>My workspace</strong><small>Personal space</small></div><span class="profile-dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menu-button" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumb-current">Overview</strong></div>
+        <div class="top-actions"><span class="date-chip" id="today-label"></span><button class="icon-button" id="theme-button" title="Toggle theme" aria-label="Toggle theme">☼</button><button class="avatar avatar-top" title="Workspace">N</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL SPACE <span class="spark">✳</span></div><h1>Good to see you<span class="wave">.</span></h1><p class="muted" id="welcome-subtitle">A little overview of what's happening.</p></div><button class="primary-button" id="new-task-top">＋ Add a task</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>GitHub repositories</span><span class="stat-icon purple">⌘</span></div><strong class="stat-number" id="repo-stat">—</strong><small id="repo-caption">Connect your GitHub profile</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Open tasks</span><span class="stat-icon orange">☑</span></div><strong class="stat-number" id="task-stat">0</strong><small>Things on your list</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Saved notes</span><span class="stat-icon blue">▤</span></div><strong class="stat-number" id="note-stat">0</strong><small>Ideas worth keeping</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Local status</span><span class="stat-icon green">◉</span></div><strong class="stat-number stat-online" id="online-stat">Online</strong><small id="online-caption">Browser connection</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel github-panel"><div class="panel-heading"><div><div class="eyebrow">DEVELOPMENT</div><h2>GitHub activity</h2></div><button class="text-button" data-go="github">View all ↗</button></div><div id="github-preview" class="activity-list"><div class="empty-state"><span class="loader"></span><p>Loading GitHub activity…</p></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">STAY ON TRACK</div><h2>Today's tasks</h2></div><button class="text-button" data-go="tasks">View all ↗</button></div><div id="task-preview" class="task-preview"></div><button class="subtle-add" id="new-task-panel">＋ Add something</button></article>
+          <article class="panel projects-panel"><div class="panel-heading"><div><div class="eyebrow">IN PROGRESS</div><h2>Project shelf</h2></div><button class="text-button" data-go="projects">Manage ↗</button></div><div id="project-preview" class="project-grid"></div></article>
+          <article class="panel note-panel"><div class="panel-heading"><div><div class="eyebrow">QUICK CAPTURE</div><h2>Scratchpad</h2></div><button class="text-button" data-go="notes">All notes ↗</button></div><textarea id="scratchpad" placeholder="A thought, an idea, something to remember…"></textarea><div class="scratch-footer"><span id="scratch-status">Saved on this device</span><span class="save-indicator">● Auto-save</span></div></article>
+        </div>
+        <footer class="footer-line">Made for curiosity <span>✳</span> <span class="footer-right">FREETIME / PERSONAL COMMAND CENTER</span></footer>
+      </section>
+
+      <section class="view" id="view-projects"><div class="page-heading"><div><div class="eyebrow">YOUR BUILDS</div><h1>Projects<span class="wave">.</span></h1><p class="muted">Keep your experiments and ideas in one place.</p></div><button class="primary-button" id="add-project">＋ New project</button></div><div id="projects-list" class="projects-list"></div></section>
+
+      <section class="view" id="view-github"><div class="page-heading"><div><div class="eyebrow">DEVELOPMENT PULSE</div><h1>GitHub activity<span class="wave">.</span></h1><p class="muted" id="github-heading-sub">Recent public activity from your profile.</p></div><button class="secondary-button" id="refresh-github">↻ Refresh</button></div><div class="github-summary" id="github-summary"></div><div class="panel"><div class="panel-heading"><div><div class="eyebrow">LATEST EVENTS</div><h2>Activity feed</h2></div><span class="live-pill"><i></i> LIVE DATA</span></div><div id="github-feed" class="activity-list"><div class="empty-state">Loading your activity…</div></div></div><div class="panel repo-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR CODE</div><h2>Repositories</h2></div></div><div id="repo-list" class="repo-grid"></div></div></section>
+
+      <section class="view" id="view-tasks"><div class="page-heading"><div><div class="eyebrow">SMALL STEPS ADD UP</div><h1>Tasks<span class="wave">.</span></h1><p class="muted">A simple list for whatever you're working on.</p></div><button class="primary-button" id="add-task-page">＋ Add a task</button></div><div class="panel"><div class="task-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="open">Open</button><button class="filter-tab" data-filter="done">Completed</button></div><span class="muted" id="task-summary">0 tasks</span></div><div id="tasks-list" class="tasks-list"></div></div></section>
+
+      <section class="view" id="view-notes"><div class="page-heading"><div><div class="eyebrow">IDEAS & THOUGHTS</div><h1>Notes<span class="wave">.</span></h1><p class="muted">Quickly capture things before they disappear.</p></div><button class="primary-button" id="add-note">＋ New note</button></div><div id="notes-list" class="notes-grid"></div></section>
+
+      <section class="view" id="view-ai"><div class="page-heading"><div><div class="eyebrow">EXPERIMENTAL CORNER</div><h1>AI playground<span class="wave">.</span></h1><p class="muted">A simple chat panel for an API endpoint you configure.</p></div><span class="experimental-tag">EXPERIMENTAL</span></div><div class="ai-layout"><div class="panel ai-chat-panel"><div class="panel-heading"><div><div class="eyebrow">CHAT SESSION</div><h2>Ask the assistant</h2></div><button class="text-button" id="clear-chat">Clear chat</button></div><div id="chat-messages" class="chat-messages"><div class="chat-bubble assistant"><b>Freetime AI</b><p>Hey! Configure an API endpoint and model in Settings to start experimenting. Your chat stays in this browser.</p></div></div><form id="chat-form" class="chat-form"><textarea id="chat-input" rows="2" placeholder="Ask something…"></textarea><button class="primary-button" type="submit">Send ↗</button></form></div><div class="panel ai-info"><span class="stat-icon purple">✧</span><h2>Bring your own endpoint</h2><p class="muted">Configure a compatible chat-completions endpoint, model and API key in Settings. Keys are kept in this browser only and are never written to the repository.</p><button class="secondary-button" data-go="settings">Open AI settings ↗</button><div class="notice"><b>Privacy note</b><br>Anyone who can use this browser profile may be able to access locally saved settings. Avoid using a shared device, and don't publish a deployment with a personal key stored in browser storage.</div></div></div></section>
+
+      <section class="view" id="view-settings"><div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings<span class="wave">.</span></h1><p class="muted">Personalize your workspace and connect services.</p></div></div><div class="settings-grid"><div class="panel settings-panel"><div class="eyebrow">GITHUB CONNECTION</div><h2>Profile settings</h2><label class="field-label" for="github-user">GitHub username</label><input id="github-user" class="field" placeholder="your-username" autocomplete="off"><p class="field-help">Uses GitHub's public API. No token is needed for public profile, repository and event data.</p><button class="primary-button" id="save-github">Save & connect</button></div><div class="panel settings-panel"><div class="eyebrow">AI PLAYGROUND</div><h2>API configuration</h2><label class="field-label" for="ai-endpoint">Chat completions endpoint</label><input id="ai-endpoint" class="field" placeholder="https://openrouter.ai/api/v1/chat/completions"><label class="field-label" for="ai-model">Model ID</label><input id="ai-model" class="field" placeholder="provider/model-name"><label class="field-label" for="ai-key">API key</label><input id="ai-key" class="field" type="password" placeholder="Paste key (stored locally only)" autocomplete="off"><p class="field-help">The key is saved in local browser storage, not GitHub. Browser storage is not a secure secrets vault. For a public deployment, use a private backend instead.</p><button class="primary-button" id="save-ai">Save AI settings</button><button class="text-button danger-text" id="clear-ai">Remove saved API key</button></div><div class="panel settings-panel"><div class="eyebrow">WORKSPACE</div><h2>Local data</h2><p class="muted">Tasks, notes, projects and preferences are stored in this browser using localStorage.</p><button class="secondary-button" id="export-data">↓ Export workspace JSON</button><label class="secondary-button import-label" for="import-file">↑ Import workspace JSON</label><input type="file" id="import-file" accept="application/json" hidden><button class="text-button danger-text" id="reset-data">Reset local workspace</button></div></div></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="task-dialog" class="modal"><form method="dialog" id="task-dialog-form"><div class="modal-heading"><div><div class="eyebrow">QUICK CAPTURE</div><h2 id="task-dialog-title">New task</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><label class="field-label" for="task-title">What needs doing?</label><input class="field" id="task-title" maxlength="120" placeholder="e.g. Finish the dashboard layout" required><label class="field-label" for="task-due">Due date (optional)</label><input class="field" id="task-due" type="date"><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-task">Cancel</button><button type="submit" class="primary-button">Save task</button></div></form></dialog>
+  <dialog id="project-dialog" class="modal"><form method="dialog" id="project-dialog-form"><div class="modal-heading"><div><div class="eyebrow">PROJECT SHELF</div><h2>New project</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><label class="field-label" for="project-title">Project name</label><input class="field" id="project-title" maxlength="80" placeholder="A cool new experiment" required><label class="field-label" for="project-description">Short description</label><textarea class="field" id="project-description" rows="3" placeholder="What are you building?"></textarea><label class="field-label" for="project-url">Project link (optional)</label><input class="field" id="project-url" type="url" placeholder="https://…"><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-project">Cancel</button><button type="submit" class="primary-button">Add project</button></div></form></dialog>
+  <dialog id="note-dialog" class="modal"><form method="dialog" id="note-dialog-form"><div class="modal-heading"><div><div class="eyebrow">QUICK CAPTURE</div><h2>New note</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><label class="field-label" for="note-title">Title</label><input class="field" id="note-title" maxlength="80" placeholder="An idea…"><label class="field-label" for="note-body">Your note</label><textarea class="field" id="note-body" rows="5" placeholder="Write it down…"></textarea><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-note">Cancel</button><button type="submit" class="primary-button">Save note</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
