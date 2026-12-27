@@ -43,3 +43,4 @@ The GitHub section fetches public data from GitHub. The AI playground sends prom
 - GitHub Actions workflow step-by-step status is not included yet; the current GitHub feed shows public profile events and repositories.
 - Local device status is limited to browser online/offline state. A webpage cannot safely inspect the host device's full system metrics.
 - Data is browser-local, not cloud-synced.
+-its fully opensorce
